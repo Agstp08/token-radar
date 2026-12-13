@@ -1,14 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Latent Magnet — Token Launch Radar</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header>
+  <h1>🧲 Latent Magnet</h1>
+  <p class="sub">Protocols with no token recorded yet, ranked by implied launch value.
+  Value = TVL × momentum × years tokenless × sector weight. Snapshot <span id="asof"></span>.</p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Filter by name, category, chain…">
+    <select id="mode">
+      <option value="all">All protocols</option>
+      <option value="pre" selected>Pre-token only</option>
+      <option value="watch">Watchlist only</option>
+      <option value="live">Token already trades</option>
+    </select>
+    <select id="sort">
+      <option value="rank">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7d growth</option>
+      <option value="age">Sort: years tokenless</option>
+    </select>
+  </div>
+</header>
+<main>
+  <section id="board"></section>
+  <aside id="detail"><p class="hint">Pick a protocol to see its farm plan.</p></aside>
+</main>
+<footer>Implied values are this board's own model claim, not a prediction that a token will launch.
+A protocol listed here records no token on DefiLlama; that is not proof it has none.</footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
